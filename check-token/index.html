@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Check Token — Check Any Solana Token for Beginners</title>
+    <script type="module" src="site.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      * { box-sizing: border-box; }
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f7f2;
+        --surface: #ffffff;
+        --surface-2: #edf3ea;
+        --ink: #152219;
+        --ink-soft: #47604e;
+        --line: #d9e4d6;
+        --brand: #178a4c;
+        --brand-strong: #0f6b3a;
+        --brand-soft: #e2f3e6;
+        --good: #178a4c;
+        --good-bg: #e2f3e6;
+        --warn: #a86a08;
+        --warn-bg: #fdf0d5;
+        --bad: #c0322b;
+        --bad-bg: #fbe7e4;
+        --neutral-bg: #edf3ea;
+        --shadow: 0 10px 30px rgba(21, 60, 35, .08);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d130f;
+          --surface: #16211a;
+          --surface-2: #1d2b21;
+          --ink: #e9f2ea;
+          --ink-soft: #a7bfa9;
+          --line: #2b3d2f;
+          --brand: #3ecf7a;
+          --brand-strong: #5ad68c;
+          --brand-soft: #173626;
+          --good: #4ade80;
+          --good-bg: #173626;
+          --warn: #f2b544;
+          --warn-bg: #3a2c10;
+          --bad: #f28b82;
+          --bad-bg: #3d1d1a;
+          --neutral-bg: #1d2b21;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 28px 18px 56px; }
+      h1 { font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 800; letter-spacing: -.02em; margin: 0 0 6px; }
+      h1 .accent { color: var(--brand); }
+      .lede { font-size: 1.08rem; color: var(--ink-soft); margin: 0 0 8px; max-width: 34em; }
+      .lede strong { color: var(--ink); }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+      .badge {
+        font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+        background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line);
+      }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px; margin-bottom: 18px;
+      }
+      label.field-label { display: block; font-weight: 700; margin-bottom: 8px; }
+      .hint { font-size: .88rem; color: var(--ink-soft); margin-top: 8px; }
+      .input-row { display: flex; gap: 8px; }
+      .input-row input {
+        flex: 1 1 auto; min-width: 0; width: 100%;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .92rem;
+        padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+        background: var(--bg); color: var(--ink);
+      }
+      .input-row input:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+      .btn {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 12px; padding: 10px 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .btn-primary { background: var(--brand); color: #fff; width: 100%; font-size: 1.05rem; padding: 13px 18px; margin-top: 12px; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #08130c; } }
+      .btn-primary:hover { background: var(--brand-strong); }
+      .btn-primary:disabled { opacity: .55; cursor: wait; }
+      .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); white-space: nowrap; }
+      .btn-ghost:hover { border-color: var(--brand); }
+      .btn-small { padding: 6px 12px; font-size: .88rem; border-radius: 10px; }
+      .examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+      .examples span { font-size: .88rem; color: var(--ink-soft); font-weight: 600; }
+      .chip {
+        appearance: none; cursor: pointer; font: inherit; font-size: .88rem; font-weight: 700;
+        padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink); min-height: 2.5rem;
+      }
+      .chip:hover { border-color: var(--brand); color: var(--brand-strong); }
+      details.apikey { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 12px; }
+      details.apikey summary { cursor: pointer; font-weight: 600; font-size: .95rem; color: var(--ink-soft); display: flex; align-items: center; min-height: 2.75rem; }
+      .apikey-body { padding-top: 6px; }
+      .apikey-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .apikey-row input {
+        flex: 1 1 220px; min-width: 0; padding: 10px 14px; border-radius: 12px;
+        border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: .92rem;
+      }
+      .key-status { font-size: .88rem; margin-top: 8px; color: var(--ink-soft); }
+      .key-status.on { color: var(--brand-strong); font-weight: 700; }
+
+      .status-box { display: none; border-radius: var(--radius); padding: 16px 20px; margin-bottom: 18px; font-weight: 600; }
+      .status-box.show { display: block; }
+      .status-box.loading { background: var(--brand-soft); color: var(--brand-strong); }
+      .status-box.error { background: var(--bad-bg); color: var(--bad); }
+      .status-box.warn { background: var(--warn-bg); color: var(--ink); }
+      .status-box p { margin: 0 0 8px; font-weight: 500; }
+      .status-box p:last-child { margin-bottom: 0; }
+      .status-box .status-title { font-weight: 800; font-size: 1.02rem; }
+      .status-box.warn .status-title { color: var(--warn); }
+      .source-list { margin: 8px 0 4px; padding-left: 20px; font-weight: 500; font-size: .94rem; }
+      .source-list li { margin: 4px 0; }
+      .status-box .btn { margin-top: 12px; }
+      .spinner {
+        display: inline-block; width: 16px; height: 16px; margin-right: 10px; vertical-align: -3px;
+        border: 3px solid currentColor; border-top-color: transparent; border-radius: 50%;
+        animation: spin .8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+      #result { display: none; }
+      #result.show { display: block; }
+      .token-head { display: flex; gap: 16px; align-items: flex-start; }
+      .token-logo { width: 64px; height: 64px; border-radius: 16px; background: var(--surface-2); flex: 0 0 auto; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.4rem; color: var(--brand-strong); }
+      .token-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .token-name { font-size: 1.5rem; font-weight: 800; line-height: 1.2; margin: 0; }
+      .token-sym { color: var(--ink-soft); font-weight: 700; font-size: 1rem; }
+      .addr-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+      .addr {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .8rem;
+        background: var(--surface-2); padding: 5px 10px; border-radius: 8px; word-break: break-all;
+      }
+      .copy-btn { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; min-height: 2.25rem; }
+      .link-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .link-row a {
+        font-size: .88rem; font-weight: 700; color: var(--brand-strong); text-decoration: none;
+        border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; display: inline-flex; align-items: center; min-height: 2.5rem;
+      }
+      .link-row a:hover { border-color: var(--brand); }
+
+      .verdict { display: flex; gap: 18px; align-items: center; }
+      .score-ring { flex: 0 0 auto; text-align: center; }
+      .score-num { font-size: 2.6rem; font-weight: 800; line-height: 1; }
+      .score-max { font-size: .85rem; color: var(--ink-soft); font-weight: 600; }
+      .verdict-label { font-size: 1.35rem; font-weight: 800; margin: 0 0 4px; }
+      .verdict-sub { color: var(--ink-soft); margin: 0; font-size: .95rem; }
+      .verdict.good .score-num, .verdict.good .verdict-label { color: var(--good); }
+      .verdict.warn .score-num, .verdict.warn .verdict-label { color: var(--warn); }
+      .verdict.bad .score-num, .verdict.bad .verdict-label { color: var(--bad); }
+      .meter { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 14px; }
+      .meter > div { height: 100%; border-radius: 999px; transition: width .6s ease; }
+      .meter.good > div { background: var(--good); }
+      .meter.warn > div { background: var(--warn); }
+      .meter.bad > div { background: var(--bad); }
+      @media (prefers-reduced-motion: reduce) { .meter > div { transition: none; } }
+
+      .checklist { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+      .checklist li { display: flex; gap: 12px; align-items: flex-start; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; }
+      .check-ico { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+      .check-ico svg { width: 17px; height: 17px; }
+      .check-ico.good { background: var(--good-bg); color: var(--good); }
+      .check-ico.warn { background: var(--warn-bg); color: var(--warn); }
+      .check-ico.bad { background: var(--bad-bg); color: var(--bad); }
+      .check-ico.na { background: var(--neutral-bg); color: var(--ink-soft); }
+      .check-title { font-weight: 700; margin: 0; }
+      .check-desc { margin: 2px 0 0; color: var(--ink-soft); font-size: .93rem; }
+      h2.card-title { font-size: 1.15rem; font-weight: 800; margin: 0 0 4px; }
+      .card-sub { color: var(--ink-soft); font-size: .92rem; margin: 0 0 14px; }
+
+      .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      @media (min-width: 640px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+      .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+      .stat-label { font-size: .8rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 4px; }
+      .stat-value { font-size: 1.22rem; font-weight: 800; margin: 0; word-break: break-word; }
+      .stat-sub { font-size: .85rem; color: var(--ink-soft); margin: 2px 0 0; }
+      .up { color: var(--good); font-weight: 700; }
+      .down { color: var(--bad); font-weight: 700; }
+
+      .holder-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); align-items: center; }
+      .holder-row:last-of-type { border-bottom: 0; }
+      .holder-addr { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .83rem; word-break: break-all; }
+      .holder-pct { font-weight: 800; }
+      .holder-bar { grid-column: 1 / -1; height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+      .holder-bar > div { height: 100%; background: var(--brand); border-radius: 999px; }
+
+      .pool { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: var(--bg); }
+      .pool:last-child { margin-bottom: 0; }
+      .pool-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+      .pool-name { font-weight: 800; }
+      .pool-dex { font-size: .8rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
+      .pool-grid { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 8px; font-size: .92rem; color: var(--ink-soft); }
+      .pool-grid strong { color: var(--ink); }
+
+      .note { font-size: .9rem; color: var(--ink-soft); }
+      .note-box { background: var(--warn-bg); color: var(--ink); border-radius: 14px; padding: 13px 16px; font-size: .93rem; margin-top: 14px; }
+      .note-box strong { color: var(--warn); }
+      footer { margin-top: 30px; color: var(--ink-soft); font-size: .88rem; }
+      footer a { color: var(--brand-strong); font-weight: 700; }
+      .how { display: grid; gap: 10px; }
+      @media (min-width: 640px) { .how { grid-template-columns: repeat(3, 1fr); } }
+      .how-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+      .how-num { width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .9rem; margin-bottom: 8px; }
+      @media (prefers-color-scheme: dark) { .how-num { color: #08130c; } }
+      .how-item p { margin: 0; font-size: .93rem; color: var(--ink-soft); }
+      .how-item p strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
+.assistant { margin-top: 48px; }
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
+   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
+   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
+   --ns-accent also underlines the chat header. */
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #1f2328;
+  --ns-primary: #178a4c;
+  --ns-accent: #178a4c;
+  --ns-border: #d0d7de;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f6f8fa;
+  --ns-muted: #59636e;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Check <span class="accent">Token</span></h1>
+      <p class="lede">Thinking of buying a Solana token but not sure about it? <strong>Paste its address below</strong> — you'll instantly get its price, liquidity, who its largest holders are, and a simple safety check. Everything explained in plain, everyday language.</p>
+      <div class="badges">
+        <span class="badge">Free, no sign-up</span>
+        <span class="badge">Solana tokens only</span>
+        <span class="badge">Beginner-friendly</span>
+      </div>
+
+      <section class="card" aria-label="Token check form">
+        <form id="cek-form">
+          <label class="field-label" for="address">Token address (mint address)</label>
+          <div class="input-row">
+            <input id="address" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+              placeholder="Example: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" />
+            <button type="button" class="btn btn-ghost" id="paste-btn">Paste</button>
+          </div>
+          <p class="hint">You can find a token's address on Solscan, DexScreener, or the token page in your wallet. This is not your personal wallet address.</p>
+          <button type="submit" class="btn btn-primary" id="submit-btn">Check This Token</button>
+        </form>
+        <div class="examples">
+          <span>Try an example:</span>
+          <button type="button" class="chip" data-addr="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+          <button type="button" class="chip" data-addr="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</button>
+          <button type="button" class="chip" data-addr="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+          <button type="button" class="chip" data-addr="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+        </div>
+
+        <details class="apikey">
+          <summary>CoinGecko API Key (optional) — for full on-chain &amp; pool data</summary>
+          <div class="apikey-body">
+            <p class="hint" style="margin-top:0">The tool works without a key too. If you have a CoinGecko API key (for example an Analyst key from the hackathon), paste it here to unlock on-chain data and the pool list from CoinGecko. Your key is stored only in your own browser and is only sent to CoinGecko.</p>
+            <div class="apikey-row">
+              <input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your CoinGecko API key" />
+              <button type="button" class="btn btn-ghost btn-small" id="key-save">Save Key</button>
+              <button type="button" class="btn btn-ghost btn-small" id="key-clear">Remove</button>
+            </div>
+            <p class="key-status" id="key-status"></p>
+          </div>
+        </details>
+      </section>
+
+      <div class="status-box" id="status" role="status" aria-live="polite"></div>
+
+      <div id="result" aria-live="polite">
+        <section class="card">
+          <div class="token-head">
+            <div class="token-logo" id="t-logo">?</div>
+            <div style="min-width:0; flex:1">
+              <p class="token-name"><span id="t-name">—</span> <span class="token-sym" id="t-sym"></span></p>
+              <div class="addr-row">
+                <span class="addr" id="t-addr"></span>
+                <button type="button" class="copy-btn" id="copy-btn">Copy address</button>
+              </div>
+              <div class="link-row" id="t-links"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="verdict" id="verdict">
+            <div class="score-ring">
+              <div class="score-num" id="score-num">–</div>
+              <div class="score-max">score / 100</div>
+            </div>
+            <div>
+              <p class="verdict-label" id="verdict-label">Safety check</p>
+              <p class="verdict-sub" id="verdict-sub"></p>
+            </div>
+          </div>
+          <div class="meter" id="meter"><div id="meter-fill" style="width:0%"></div></div>
+          <ul class="checklist" id="checklist"></ul>
+          <div class="note-box"><strong>Remember:</strong> this score is only a quick check based on on-chain data — it's not a guarantee that a token is safe or that its price will go up. Even high-scoring tokens can fall. Always do your own research (DYOR) and never use money you can't afford to lose. This is not financial advice.</div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Price &amp; market</h2>
+          <p class="card-sub" id="market-sub">The key numbers for this token, in plain language.</p>
+          <div class="stats" id="stats"></div>
+          <p class="note" id="market-note" style="margin-top:12px"></p>
+        </section>
+
+        <section class="card" id="holders-card">
+          <h2 class="card-title">Top holders</h2>
+          <p class="card-sub">The 10 wallets holding the most of this token. If a token is concentrated in just a few wallets, its price can crash when they sell all at once. Note: one person can own many wallets, and exchange and pool wallets are counted too — so this is a rough estimate.</p>
+          <div id="holders"></div>
+        </section>
+
+        <section class="card" id="pools-card">
+          <h2 class="card-title">Where to trade (largest pools)</h2>
+          <p class="card-sub">A pool is where this token is swapped for SOL or USDC. A larger pool means it's easier to buy and sell without moving the price much.</p>
+          <div id="pools"></div>
+          <p class="note" id="pools-note" style="margin-top:10px"></p>
+        </section>
+      </div>
+
+      <section style="margin-top:26px">
+        <h2 class="card-title" style="margin-bottom:12px">How it works — it's easy</h2>
+        <div class="how">
+          <div class="how-item"><div class="how-num">1</div><p id="how-1"><strong>Copy the token address</strong> Open Solscan or DexScreener, find the token, then copy its address (mint address).</p></div>
+          <div class="how-item"><div class="how-num">2</div><p id="how-2"><strong>Paste &amp; check</strong> Paste the address into the box above, then press the “Check This Token” button.</p></div>
+          <div class="how-item"><div class="how-num">3</div><p id="how-3"><strong>Read the results</strong> Check the safety score, price, liquidity, and top holders before you decide.</p></div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Price &amp; market data: <a href="https://www.coingecko.com" target="_blank" rel="noopener">Powered by CoinGecko API</a> · Additional pool &amp; liquidity data: DexScreener · Safety &amp; holder data: directly from the Solana blockchain (on-chain).</p>
+        <p>Built for Long Tail — CoinGecko API Hackathon on Solana (Superteam), Consumer Apps track. Not financial advice — always DYOR (Do Your Own Research).</p>
+      </footer>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Check Token</h2>
+        <p>Ask the assistant to check a Solana token by its mint address — price, liquidity, top holders and a plain-words safety score — or ask about tokenized stocks on Base via Check Stock.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

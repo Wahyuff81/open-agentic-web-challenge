@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "check_token",
+        "check_token_assistant"
+      ],
+      "front_man": "check_token_assistant",
+      "network": "check_token",
+      "url": "check_token"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

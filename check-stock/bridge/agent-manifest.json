@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "check_stock"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Check Stock — Check Any Tokenized Stock on Base</title>
+    <script type="module" src="site.js"></script>
+    <meta name="description" content="Check any tokenized stock on Base before you trust it. Live price, liquidity, holders and safety checks — in plain words. Free, no wallet, no sign-up." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      * { box-sizing: border-box; }
+      :root {
+        color-scheme: light dark;
+        --bg: #f2f5ff;
+        --surface: #ffffff;
+        --surface-2: #e9efff;
+        --ink: #0f1e3d;
+        --ink-soft: #4a5b7d;
+        --line: #d5def5;
+        --brand: #0052ff;
+        --brand-strong: #0043d1;
+        --brand-soft: #e2eaff;
+        --good: #0a7a3d;
+        --good-bg: #dcf3e4;
+        --warn: #9a6200;
+        --warn-bg: #fdf0d5;
+        --bad: #c0322b;
+        --bad-bg: #fbe7e4;
+        --neutral-bg: #e9efff;
+        --shadow: 0 10px 30px rgba(15, 40, 110, .08);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a1128;
+          --surface: #111c3d;
+          --surface-2: #18264f;
+          --ink: #e8eeff;
+          --ink-soft: #a9b8dd;
+          --line: #26366a;
+          --brand: #5b8cff;
+          --brand-strong: #8db0ff;
+          --brand-soft: #1a2c5e;
+          --good: #4ade80;
+          --good-bg: #123f27;
+          --warn: #f2b544;
+          --warn-bg: #3a2c10;
+          --bad: #f28b82;
+          --bad-bg: #3d1d1a;
+          --neutral-bg: #18264f;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 28px 18px 56px; }
+      h1 { font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 800; letter-spacing: -.02em; margin: 0 0 6px; }
+      h1 .accent { color: var(--brand); }
+      .lede { font-size: 1.08rem; color: var(--ink-soft); margin: 0 0 8px; max-width: 36em; }
+      .lede strong { color: var(--ink); }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+      .badge {
+        font-size: .82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+        background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line);
+      }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px; margin-bottom: 18px;
+      }
+      label.field-label { display: block; font-weight: 700; margin-bottom: 8px; }
+      .hint { font-size: .9rem; color: var(--ink-soft); margin: 8px 0 0; }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .row input[type="text"] {
+        flex: 1 1 260px; min-width: 0; padding: 12px 14px; font: inherit;
+        border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink);
+      }
+      .row input[type="text"]:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+      .btn {
+        font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 12px 20px;
+        background: var(--brand); color: #fff; cursor: pointer;
+      }
+      .btn:hover { background: var(--brand-strong); }
+      .btn:disabled { opacity: .6; cursor: wait; }
+      .btn.ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+      .btn.small { padding: 8px 12px; font-size: .9rem; min-height: 2.25rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .chip {
+        font: inherit; font-size: .88rem; font-weight: 600; padding: 7px 12px; border-radius: 999px;
+        background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); cursor: pointer;
+      }
+      .chip:hover { border-color: var(--brand); color: var(--brand); }
+      .chip .tick { color: var(--ink-soft); font-weight: 500; }
+      .status { margin-top: 12px; font-weight: 600; }
+      .status.error { color: var(--bad); }
+      .hidden { display: none !important; }
+      .price-hero { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .price-hero img { width: 52px; height: 52px; border-radius: 50%; background: var(--surface-2); }
+      .price-hero h2 { margin: 0; font-size: 1.5rem; }
+      .price-hero .sub { color: var(--ink-soft); font-size: .92rem; }
+      .price-big { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; }
+      .chg { font-weight: 700; font-size: 1.05rem; padding: 4px 10px; border-radius: 999px; }
+      .chg.up { color: var(--good); background: var(--good-bg); }
+      .chg.down { color: var(--bad); background: var(--bad-bg); }
+      .chg.flat { color: var(--ink-soft); background: var(--neutral-bg); }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+      .stat { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
+      .stat .k { font-size: .82rem; color: var(--ink-soft); font-weight: 600; }
+      .stat .v { font-size: 1.08rem; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+      .stat .v small { font-weight: 500; color: var(--ink-soft); font-size: .85rem; }
+      h3 { margin: 22px 0 10px; font-size: 1.12rem; }
+      .check { display: flex; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+      .check:first-of-type { border-top: 0; }
+      .dot { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .95rem; }
+      .dot.good { background: var(--good-bg); color: var(--good); }
+      .dot.warn { background: var(--warn-bg); color: var(--warn); }
+      .dot.bad { background: var(--bad-bg); color: var(--bad); }
+      .check b { display: block; }
+      .check p { margin: 2px 0 0; color: var(--ink-soft); font-size: .93rem; }
+      .verdict {
+        border-radius: 12px; padding: 14px 16px; font-weight: 700; margin-bottom: 16px;
+      }
+      .verdict.good { background: var(--good-bg); color: var(--good); }
+      .verdict.warn { background: var(--warn-bg); color: var(--warn); }
+      .verdict.bad { background: var(--bad-bg); color: var(--bad); }
+      .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .links a {
+        font-weight: 600; font-size: .9rem; color: var(--brand); text-decoration: none;
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; background: var(--surface);
+      }
+      .links a:hover { border-color: var(--brand); }
+      .basket-item {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        padding: 12px 0; border-top: 1px solid var(--line);
+      }
+      .basket-item:first-of-type { border-top: 0; }
+      .basket-item .name { font-weight: 700; }
+      .basket-item .meta { color: var(--ink-soft); font-size: .9rem; }
+      .basket-item input[type="number"] {
+        width: 96px; padding: 8px 10px; font: inherit; border: 1.5px solid var(--line);
+        border-radius: 10px; background: var(--surface); color: var(--ink);
+      }
+      .basket-total { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 2px solid var(--line); font-weight: 800; font-size: 1.15rem; }
+      .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+      .how-item { background: var(--surface-2); border-radius: 12px; padding: 14px; }
+      .how-num {
+        width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff;
+        display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 8px;
+      }
+      .how-item p { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+      .how-item p strong { color: var(--ink); }
+      details { border-top: 1px solid var(--line); padding: 12px 0; }
+      details:first-of-type { border-top: 0; }
+      summary { font-weight: 700; cursor: pointer; }
+      details p { color: var(--ink-soft); margin: 8px 0 0; }
+      footer { color: var(--ink-soft); font-size: .88rem; }
+      footer a { color: var(--brand); }
+      .muted { color: var(--ink-soft); font-size: .92rem; }
+      .addr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; overflow-wrap: anywhere; }
+
+/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
+.assistant { margin-top: 48px; }
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
+   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
+   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
+   --ns-accent also underlines the chat header. */
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #1f2328;
+  --ns-primary: #0052ff;
+  --ns-accent: #0052ff;
+  --ns-border: #d0d7de;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f6f8fa;
+  --ns-muted: #59636e;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Check <span class="accent">Stock</span></h1>
+      <p class="lede">Check any <strong>tokenized stock on Base</strong> before you trust it. Live price, liquidity, holders and safety checks — in plain words, for beginners.</p>
+      <div class="badges">
+        <span class="badge">Built on Base</span>
+        <span class="badge">No wallet needed</span>
+        <span class="badge">Free, no sign-up</span>
+        <span class="badge">Base Stocks Maxxing Season</span>
+      </div>
+
+      <section class="card" aria-label="Check a token">
+        <label class="field-label" for="address">Paste a tokenized-stock contract address (Base)</label>
+        <div class="row">
+          <input id="address" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+            placeholder="0x… (Base contract address)" />
+          <button class="btn" id="check-btn" type="button">Check stock</button>
+        </div>
+        <p class="hint">You can find a token's address on BaseScan, DexScreener, or the token page in your wallet. This is not your personal wallet address.</p>
+        <div>
+          <p class="hint" style="font-weight:700;color:var(--ink)">Popular tokenized stocks on Base — tap to check:</p>
+          <div class="chips" id="popular-chips"></div>
+          <p class="hint">All addresses below are verified issuer tokens on Base (Coinbase, Dinari, Backed), checked 7 Dec 2026 via Stocks On Chain.</p>
+        </div>
+        <p class="status hidden" id="status" role="status"></p>
+      </section>
+
+      <section class="card hidden" id="result" aria-label="Result"></section>
+
+      <section class="card" aria-label="My basket">
+        <h2 style="margin:0 0 4px">My Basket — my own stock portfolio</h2>
+        <p class="muted" style="margin:0 0 12px">Add the stocks you checked to a basket and watch their combined value. Saved only in your browser. Share it with a link.</p>
+        <div id="basket-list"><p class="muted">Your basket is empty. Check a stock above, then tap “Add to basket”.</p></div>
+        <div class="basket-total hidden" id="basket-total"><span>Basket value</span><span class="basket-value" id="basket-value">Loading…</span></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn ghost small" id="basket-refresh" type="button">Refresh prices</button>
+          <button class="btn ghost small" id="basket-share" type="button">Copy share link</button>
+          <button class="btn ghost small" id="basket-clear" type="button">Clear basket</button>
+        </div>
+        <p class="hint" id="basket-note"></p>
+      </section>
+
+      <section class="card" aria-label="How it works">
+        <h2 style="margin:0 0 12px">How it works</h2>
+        <div class="how">
+          <div class="how-item"><div class="how-num">1</div><p id="how-1"><strong>Copy the token address</strong> <br />Open BaseScan or DexScreener, find the tokenized stock, then copy its contract address.</p></div>
+          <div class="how-item"><div class="how-num">2</div><p id="how-2"><strong>Paste it here</strong> <br />Check Stock reads live price, liquidity, holders and safety data from public sources — no wallet, no sign-up.</p></div>
+          <div class="how-item"><div class="how-num">3</div><p id="how-3"><strong>Read the checks</strong> <br />Green means looks fine, yellow means be careful, red means stop. Add it to your basket to track it with other stocks.</p></div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="What is a tokenized stock">
+        <h2 style="margin:0 0 6px">What is a tokenized stock, really?</h2>
+        <details open>
+          <summary>It follows the share price — but it is not the share</summary>
+          <p>A tokenized stock is a token issued by a company (Coinbase, Dinari, Backed, Ondo, xStocks, Robinhood) that tracks a share price. What you hold is the issuer's product — a certificate, a dShare, or a tracker — not the share itself. Holders have <strong>no shareholder vote</strong>. Each issuer has its own rules on who may buy, and some tokens can only be subscribed or redeemed with the issuer, not traded on a DEX.</p>
+        </details>
+        <details>
+          <summary>Same stock, many tokens — and many copies</summary>
+          <p>One stock (say Apple) can have several different tokens from different issuers, on different chains. On Base, the real ones come from Coinbase, Dinari and Backed. Anyone can also deploy a copycat token with a similar name. Check Stock compares the address you paste against a verified issuer list and warns you when a token only <em>looks</em> like a famous stock.</p>
+        </details>
+        <details>
+          <summary>Why the price can differ from the real share</summary>
+          <p>Token prices come from DEX pools and market makers, so they can sit a little above or below the exchange price — especially on weekends, when US exchanges are closed but tokens keep trading on chain. A small gap is normal. A huge gap is a warning sign.</p>
+        </details>
+      </section>
+
+      <footer>
+        <p>Price &amp; market data: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko API</a> · Pool &amp; liquidity data: <a href="https://dexscreener.com" target="_blank" rel="noopener">DexScreener</a> · Safety data: <a href="https://gopluslabs.io" target="_blank" rel="noopener">GoPlus</a> · On-chain data: Base public RPC · Verified issuer list: <a href="https://stocksonchain.io" target="_blank" rel="noopener">Stocks On Chain</a> (checked 7 Dec 2026).</p>
+        <p>Built for the Base Stocks Maxxing Season (Programmable Stock Markets track). Check Stock is a research tool only — it does not enable trading, and it is not a wallet or an exchange.</p>
+        <p><strong>Not financial advice — always DYOR (Do Your Own Research).</strong> Tokenized stocks carry issuer restrictions. Never buy a token only because its name looks like a famous company.</p>
+      </footer>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Check Stock</h2>
+        <p>Ask the assistant to check any tokenized stock on Base by its contract address — price, issuer, safety checks — add it to your basket, or ask about Solana tokens via Check Token.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "check_stock",
+        "check_stock_assistant"
+      ],
+      "front_man": "check_stock_assistant",
+      "network": "check_stock",
+      "url": "check_stock"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
